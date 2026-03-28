@@ -1,0 +1,32 @@
+# Optional: deploys via Vercel CLI from GitHub Actions.
+# Easier default: connect this repo in the Vercel dashboard (Import Git) — then every push deploys automatically without this workflow.
+#
+# To use this workflow instead (or in addition):
+# 1. Create a project once: npx vercel link (or create in dashboard)
+# 2. Repo → Settings → Secrets → add VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID
+# 3. Repo → Settings → Variables → add ENABLE_VERCEL_DEPLOY = true
+
+name: Deploy Vercel
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+concurrency:
+  group: vercel-deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: vars.ENABLE_VERCEL_DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: amondnet/vercel-action@v25
+        with:
+          vercel-token: ${{ secrets.VERCEL_TOKEN }}
+          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
+          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
+          vercel-args: "--prod"

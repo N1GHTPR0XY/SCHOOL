@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: csms
+      POSTGRES_PASSWORD: csms
+      POSTGRES_DB: csms
+    ports:
+      - "5432:5432"
+    volumes:
+      - csms_pg_data:/var/lib/postgresql/data
+
+volumes:
+  csms_pg_data:
