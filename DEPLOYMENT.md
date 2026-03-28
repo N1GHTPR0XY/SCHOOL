@@ -15,6 +15,21 @@
 
 3. Add the remote and push:
 
+   **Windows:** If you see *“running scripts is disabled on this system”*, either allow scripts for your user (one-time setup):
+
+   ```powershell
+   Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+   ```
+
+   or run the helper without changing policy:
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\scripts\setup-github-remote.ps1 -RemoteUrl "https://github.com/YOUR_USER/YOUR_REPO.git"
+   git push -u origin main
+   ```
+
+   If scripts are allowed (after `RemoteSigned` or default policy), you can run the helper directly:
+
    ```powershell
    .\scripts\setup-github-remote.ps1 -RemoteUrl "https://github.com/YOUR_USER/YOUR_REPO.git"
    git push -u origin main
@@ -32,6 +47,8 @@
    ```powershell
    .\scripts\push.ps1 -Message "feat: your change"
    ```
+
+   If `.ps1` is blocked, use: `powershell -ExecutionPolicy Bypass -File .\scripts\push.ps1 -Message "feat: your change"`.
 
 ## 2. Deploy on Vercel (recommended: Git integration)
 
